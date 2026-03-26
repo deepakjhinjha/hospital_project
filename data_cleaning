@@ -2,18 +2,16 @@
 
 ## 📌 Overview
 This project implements a **Delta Lake pipeline** for hospital visit data.  
-We ingest raw CSV files into the bronze layer, apply cleaning and transformations in the silver layer, and prepare the dataset for analytics in the gold layer.
+We ingest raw CSV files into the bronze layer, apply cleaning and transformations and prepare the dataset for analytics in the gold layer.
 
 ---
 
 ## 📂 Data Layers
 
-### 1. Bronze Layer
-- Raw ingestion from S3 (`visits_part1.csv`).
-- Stored as Delta table:  
-  `s3://ritzzz/bronze/visits1_patients`.
 
-### 2. Silver Layer
+
+### 1. cleaning and prepration   
+
 - Cleaned and standardized dataset with transformations:
   - Trimmed spaces from all columns.
   - Standardized `visit_type` values (Inpatient / Outpatient).
