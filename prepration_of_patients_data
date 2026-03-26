@@ -1,0 +1,58 @@
+# 🏥 Patient Data Cleaning & Transformation
+
+**Date:** 24/03/2026  
+**Objective:** Standardize and clean patient records for downstream analytics and reporting.
+
+---
+
+## 🔧 Transformation Tasks
+
+### 1. Name Standardization
+- Convert **first_name** and **last_name** so the first letter is capitalized.
+
+### 2. Contact Phone
+- If `contact_phone` is blank → replace with `"Nun"`.
+
+### 3. Insurance Provider
+- If `insurance_provider` is `NULL`, empty, or `"Any-Nun-empty"` → replace with `"Nun"`.
+
+### 4. Pincode
+- If `pincode` is `"00000"` or `"11111"` → replace with `"Nun"`.
+
+### 5. Date of Birth (DOB)
+- If `date_of_birth` is `NULL` or empty → replace with `"Nun"`.
+- Calculate **age** as:
+  
+
+\[
+  \text{age} = \text{floor}\left(\frac{\text{datediff(current\_date, DOB)}}{365.25}\right)
+  \]
+
+
+
+### 6. Gender
+- Standardize values:
+  - `male` → `M`
+  - `female` or `f` → `F`
+  - others → `O`
+
+### 7. Blood Group
+- Standardize values:
+  - `A+` → `A+ve`
+  - `A-` → `A-ve`
+  - `B+` → `B+ve`
+  - `B-` → `B-ve`
+  - `O+` → `O+ve`
+  - `O-` → `O-ve`
+  - `AB+` → `AB+ve`
+  - `AB-` → `AB-ve`
+
+### 8. Chronic Disease Condition
+- Create a new column `Chronic Disease condition`:
+  - If `chronic_conditions` is not empty → `"Yes"`
+  - Else → `"No"`
+
+### 9. Chronic Condition Count
+- Count number of conditions by splitting on commas:
+  ```sql
+  size(split(chronic_conditions, ",")) AS chronic_condition_count
