@@ -1,0 +1,23 @@
+# 🏥 Hospital Visits Dataset Pipeline
+
+## 📌 Overview
+This project implements a **Delta Lake pipeline** for hospital visit data.  
+We ingest raw CSV files into the bronze layer, apply cleaning and transformations in the silver layer, and prepare the dataset for analytics in the gold layer.
+
+---
+
+## 📂 Data Layers
+
+### 1. Bronze Layer
+- Raw ingestion from S3 (`visits_part1.csv`).
+- Stored as Delta table:  
+  `s3://ritzzz/bronze/visits1_patients`.
+
+### 2. Silver Layer
+- Cleaned and standardized dataset with transformations:
+  - Trimmed spaces from all columns.
+  - Standardized `visit_type` values (Inpatient / Outpatient).
+  - Created and validated date columns (`admit_date`, `discharge_date`).
+  - Casted numeric columns (`days_los`, `total_charges`, `insurance_paid`, `patient_paid`).
+  - Added categorical flags (`surgery_performed_flag`, `follow_up_required_flag`).
+  - Derived `visit_year` and `visit_month` from `admit_date`.
